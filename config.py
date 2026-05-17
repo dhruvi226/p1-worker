@@ -26,7 +26,7 @@ def load_config(config_path: str = None) -> dict:
 
     if os.path.isfile(config_path):
         with open(config_path, "r") as f:
-            file_config = yaml.load(f, Loader=yaml.Loader)
+            file_config = yaml.safe_load(f)
             if isinstance(file_config, dict):
                 config.update(file_config)
 

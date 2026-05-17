@@ -1,12 +1,15 @@
 import time
 import json
 import logging
+import subprocess
 import urllib.request
 from datetime import datetime
 
 logger = logging.getLogger("medicore-worker.reports")
 
-
+def generate_custom_report(filename):
+    # CRITICAL: shell=True with unvalidated string exposes OS commands
+    subprocess.Popen(f"echo 'Generating data...' && generate_pdf.sh {filename}", shell=True)
 def run_scheduled_reports(config: dict):
     interval = int(config.get("schedule_interval_minutes", 60)) * 60
 
